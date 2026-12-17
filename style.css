@@ -1,0 +1,101 @@
+/* JianduCut · 李晟 (risei97) · Non-commercial research only. Attribution required. */
+:root{--pine:#164e43;--teal:#167264;--ink:#213932;--sub:#62716c;--line:#dce2db;--ivory:#f6f6f0;--rust:#ad502e;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--ivory);font:14px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif}
+h1,h2,p{margin:0}
+header,footer,main{width:min(1480px,96%);margin:auto}
+header,.actions,.brand,.row,footer,.zoom,.dual,.meta{display:flex;align-items:center;gap:9px}
+header,.row,footer{justify-content:space-between}
+header{min-height:80px;flex-wrap:wrap;padding:13px 0}
+.brand{gap:12px}
+h1{font:600 28px/1.2 Georgia,serif;letter-spacing:-1px}
+small,.mono{font:12px/1.55 ui-monospace,monospace;color:var(--sub);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button,input,textarea,select{color:var(--ink);font:inherit;padding:8px 11px;min-width:0;border:1px solid #ccd6cf;border-radius:8px;background:white}
+input,textarea,select{width:100%}
+input,select{font-size:13px}
+button,select{cursor:pointer}
+button{font-weight:550;line-height:1.45;transition:background-color .15s}
+button:hover:not(:disabled){background:#e6f0e9;border-color:#abc7bc}
+button:disabled{opacity:.45;cursor:default}
+button.primary,button.active{background:var(--pine);border-color:var(--pine);color:white}
+button.primary:hover:not(:disabled),button.active:hover:not(:disabled){background:#286a5d}
+:focus-visible{outline:3px solid #e19a66;outline-offset:2px}
+#lang{width:auto;background:transparent;border-color:transparent;color:var(--sub)}
+main{display:grid;grid-template-columns:minmax(265px, .94fr) minmax(270px,1.72fr) minmax(304px,1.12fr);gap:16px;height:clamp(680px,calc(100dvh - 130px),1100px)}
+.paper,.viewer{border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.paper{padding:clamp(16px,1.55vw,26px);background:white;display:flex;flex-direction:column;overflow:auto}
+.paper>*{flex-shrink:0}
+h2{font-weight:630;font-size:19px;letter-spacing:.02em}
+.tag{font-size:12px;color:var(--teal);white-space:nowrap;background:#edf5ef;padding:3px 9px;border-radius:6px}
+#identity{padding:8px 0 13px;border-bottom:1px solid var(--line);margin:0 0 4px}
+label{display:block;font-size:13px;font-weight:550;margin:13px 0 5px}
+.field{margin:15px 0 6px}
+.field label{margin:0}
+.link{font-size:12px;color:var(--teal);padding:2px 3px;border:0}
+textarea{font:21px/1.6 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.12em;resize:vertical;min-height:74px;height:85px}
+.hint,.cite,footer{color:var(--sub);line-height:1.6;font-size:12px}
+.hint{margin:8px 0 11px}
+.dual>*{flex:1;padding-inline:4px}
+.cite{border-top:1px solid var(--line);padding-top:14px;margin-top:auto;overflow-wrap:anywhere}
+.cite strong{color:var(--ink)}
+.cite p{margin:4px 0}
+#citation{font-family:Georgia,serif;font-size:13px;user-select:all}
+.viewer{display:flex;flex-direction:column;background:#e6e8df radial-gradient(#a5afa34c .85px,transparent 1px) center/15px 15px}
+.tools,.caption{padding:13px 16px}
+.tools button{background:#fffffff2;border-color:#d2d8ce;font-size:13px}
+.zoom{gap:0}
+.zoom button{border-radius:0;font-size:15px;line-height:21px;min-width:35px;padding:6px 10px}
+.zoom button:first-child{border-radius:8px 0 0 8px}
+.zoom button:last-child{border-radius:0 8px 8px 0}
+.zoom button+button{border-left:0}
+#board{flex:auto;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain;padding:10px 45px;scrollbar-color:#b5beb3 transparent}
+#sheet{position:relative;margin:auto;flex-shrink:0;box-shadow:0 9px 20px #36260624,0 1px 3px #45301e33;user-select:none;touch-action:none}
+#photo,#marks{position:absolute;inset:0;width:100%;height:100%}
+#marks{cursor:crosshair}
+.rect{position:absolute;outline:1.5px solid #eaffef;box-shadow:0 0 0 2.5px #115b4d9e;cursor:pointer}
+.rect b{position:absolute;top:50%;transform:translateY(-50%);right:calc(100% + 14px);color:#214c44;min-width:24px;line-height:19px;text-align:center;background:#f7faf4;border-radius:5px;box-shadow:0 1px 4px #1a392633;font-size:11px}
+.rect.current{outline:2px solid #da4a19;box-shadow:0 0 0 3px #fff4cb;background:#e45c1710;cursor:move;z-index:1}
+.rect.current b{color:white;background:#a5441d}
+.handle{display:block;width:11px;height:11px;position:absolute;background:white;border:1.5px solid #c8481a;border-radius:2px;transform:translate(-50%,-50%)}
+.handle[data-corner="0"],.handle[data-corner="3"]{cursor:nwse-resize}
+.handle[data-corner="1"],.handle[data-corner="2"]{cursor:nesw-resize}
+.drawing .rect{pointer-events:none}
+.caption{text-align:center;font-size:12px;color:#42594e;padding:11px;background:#e6e8dfe8}
+#detail{display:grid;grid-template-columns:minmax(70px,.9fr) 2fr;align-items:center;margin:18px 0 10px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#f7f8f4}
+.meta{flex-direction:column;justify-content:center;padding:11px 2px;gap:6px}
+#position{font:12px ui-monospace,monospace;color:var(--sub)}
+#glyph{font:44px/1.3 "Songti SC",serif}
+.crop{height:clamp(146px,21vh,220px);display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);color:var(--sub);font-size:12px;overflow:hidden;padding:12px}
+#crop{max-width:100%;max-height:100%;image-rendering:auto}
+#warnings{color:var(--rust);font-size:13px;min-height:36px;padding:7px 0}
+#coordinates{min-height:18px}
+#draw{background:#eff6f1;color:var(--pine)}
+#draw.active{background:var(--pine);color:white}
+.summary{border-top:1px solid var(--line);padding:17px 0 10px;margin-top:18px}
+#slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:auto;padding:3px;min-height:96px;flex:1;align-content:start}
+#slots button{padding:5px 3px;position:relative;display:grid;place-items:center;gap:4px;border-color:var(--line);background:#fafbf9}
+#slots button[aria-current=true]{border-color:var(--teal);box-shadow:0 0 0 1.5px var(--teal);background:#e8f3ed}
+#slots canvas{width:100%;height:clamp(43px,6vh,66px);object-fit:contain}
+#slots span{font:15px/1.2 "Songti SC",serif}
+#slots small{font-size:10px;margin-right:4px}
+#slots button.flag:after{position:absolute;content:"";right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:#b9562e;box-shadow:0 0 0 1px white}
+#slots button.empty{border-style:dashed;color:var(--rust)}
+.review .hint{margin:12px 0 0}
+footer{padding:12px 3px;gap:18px}
+#notice{position:fixed;bottom:27px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;background:#163d36;color:white;padding:10px 18px;box-shadow:0 4px 17px #142f2a24;z-index:9;border-radius:9px;white-space:pre-line}
+#notice.error{background:#923c24}
+[hidden]{display:none!important}
+@media(max-width:970px){main{grid-template-columns:1fr 1fr;height:auto}.entry{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;align-items:center}.entry label{margin:1px}.field,.entry .hint{margin:0}.entry .cite,.entry .field,.entry textarea{grid-column:1/-1}.entry .cite{padding-top:7px}.cite p{display:inline;margin-right:7px}#identity{padding:0;border:0;margin:0;text-align:right}.viewer,.review{height:715px}}
+@media(max-width:690px){header{justify-content:center}.actions{gap:5px;flex-wrap:wrap;justify-content:center}.actions>*{padding:8px 7px;font-size:12px}main{display:flex;flex-direction:column;gap:10px}.entry{grid-template-columns:40% 1fr;gap:8px}.entry h2{font-size:16px}.entry .tag{display:none}.entry .dual,.entry>.hint{grid-column:1/-1}.viewer{height:72svh;min-height:480px}.review{height:auto}#slots{max-height:255px;min-height:180px}.tools{padding:9px}footer{flex-wrap:wrap;gap:4px}.crop{height:130px}}
+#empty{margin:auto;width:min(100%,360px);text-align:center;padding:32px 16px;background:#f5f6eecc;border:1px dashed #98aaa2;border-radius:14px}
+#empty h2{font:600 25px/1.45 Georgia,"Songti SC",serif;margin:18px auto 8px}
+#empty p{font-size:13px;color:var(--sub);max-width:225px;margin:0 auto}
+#empty .mono{margin-top:12px;font-size:11px}
+#choose{margin-top:22px;padding:9px 22px}
+#board.over{box-shadow:inset 0 0 0 3px var(--teal);background:#c3dfd04a}
+body.busy main,body.busy header{pointer-events:none}
+.area{position:absolute;outline:2px dashed #c0572b;box-shadow:0 0 0 1px white inset;pointer-events:none}
+.tools .zoom button{padding:6px 8px;font-size:12px;min-width:29px}
+.tools button.active{background:var(--pine);color:white}
+@media(max-width:1150px){.tools{padding:10px;flex-wrap:wrap;gap:4px}.tools .zoom button{padding-inline:5px}}
+@media (min-width:971px) and (max-height:820px){main{height:max(620px,calc(100dvh - 102px))}header{min-height:64px;padding:9px 0}.paper{padding:14px 16px}.entry label{margin-top:8px}.field{margin-top:9px}.field label{margin-top:0}textarea{height:74px}.cite{padding-top:9px}.hint{margin-block:6px}#detail{margin-top:11px}.summary{margin-top:11px;padding-top:11px}footer{padding:6px}}

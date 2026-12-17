@@ -1,0 +1,66 @@
+JianduCut 非商业科研使用许可 1.0
+JianduCut Non-Commercial Research License 1.0
+
+Copyright © 2026 李晟 (risei97)
+https://github.com/risei97/JianduCut
+
+一、许可范围
+
+在遵守下列条件的前提下，作者允许任何个人或机构为非商业科学研究
+（包括人文学术研究、方法验证、研究复现和学术交流）免费使用、复制、
+修改和分发本软件和随附文档。许可为非独占许可。
+
+二、必须注明来源
+
+每次使用均须在相应研究记录或随附说明中注明作者李晟（risei97）、
+项目名 JianduCut、实际使用的版本或提交号以及项目链接
+https://github.com/risei97/JianduCut 。
+
+凡使用本软件或其修改版完成工作，发表、展示、交付或分享有关成果时，
+必须在论文、报告、演示文稿、图注、数据集说明或其他与成果一同提供的
+显著位置列明上述来源。可对一组裁片统一标注，无须在原图像素上加水印。
+使用修改版时还须说明修改情况。不得暗示作者认可研究结论。
+
+复制或分发软件及其修改版时，必须保留版权声明、来源和本许可全文，
+注明修改情况，且不得对本软件或其修改部分授予超出本许可的使用权。
+
+三、禁止商用
+
+本许可不授予任何商业使用权。不得以获取商业利益或报酬为目的使用、
+复制、修改、销售、许可或分发本软件及其修改版，包括集成至商业产品、
+提供付费处理服务、用于商业模型训练或商业研发。任何商业使用均须事先
+取得作者另行明确的书面授权。
+
+四、材料与责任
+
+本许可仅涵盖作者有权许可的内容。第三方图版、释文、字体及其他材料的
+权利归各自权利人，使用者须另行核实授权并按要求注明原始材料出处。
+本许可不主张取得使用者原始材料或研究成果的所有权。软件按现状提供，
+在法律允许的范围内不作担保，作者不对使用产生的损失负责。切字结果须
+经人工核对。适用法律及托管平台条款已经赋予的权利不受本许可限制。
+未明确授予的权利由作者保留。中文文本为准。
+
+English summary
+
+Permission is granted free of charge to use, copy, modify and share this
+software and its documentation for non-commercial
+research only, including humanities research, replication and scholarly
+communication. For every use, record the attribution below in the research
+record or accompanying documentation. When publishing, presenting,
+delivering or sharing any resulting work, include the same credit prominently
+in that work or its accompanying documentation.
+
+Credit must include 李晟 (risei97), JianduCut, the actual version or commit
+and https://github.com/risei97/JianduCut. Identify modifications. A shared
+caption or dataset credit is fine. No watermark is required. Keep this
+license, the attribution and the copyright notice with all software copies
+and modifications. Do not grant broader rights or imply endorsement.
+
+Commercial use, including commercial R&D, commercial model training, paid
+services and integration into commercial products, is prohibited without
+separate prior written permission from the author. Third-party materials
+require their own permissions and credits. No ownership of users' materials
+or findings is claimed. Software is provided as is without warranty or
+liability to the extent permitted by law. Review all results manually.
+Rights already provided by law or the hosting platform are unaffected.
+All other rights are reserved. The Chinese text controls.

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>JianduCut · 简牍切字</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="jiandu.js"></script>
+  <script defer src="records.js"></script>
+  <script defer src="lang.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="35" height="38" viewBox="0 0 35 38" aria-hidden="true"><rect width="35" height="38" rx="7" fill="#184f45"/><path d="M9 7V31M17 7V31M25 7V31M6 14H29M6 24H29" stroke="#fff8e7" stroke-width="2.2"/><path d="M13 18H30V21H13Z" fill="#dd9265"/></svg>
+      <h1>JianduCut</h1><small>v0.1.0-alpha</small>
+    </div>
+    <div class="actions">
+      <select id="lang" aria-label="语言 / Language"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select>
+      <button id="open" data-i="open">打开图像</button>
+      <button class="primary" id="save" data-i="save">导出 ZIP ↓</button>
+    </div>
+    <input hidden type="file" accept=".png,.jpg,.jpeg,.bmp,.webp" id="file">
+    <input hidden type="file" accept=".xml" id="xml">
+  </header>
+  <main>
+    <aside class="paper entry">
+      <div class="row"><h2 data-i="source">图文资料</h2><span class="tag" data-i="offline">本机离线</span></div>
+      <div id="identity" class="mono"></div>
+      <label for="kind" data-i="image">图版来源（选填）</label>
+      <select id="kind">
+        <option value="other" data-i="other">未指定</option>
+        <option value="ihp" data-i="ihp">史语所藏居延汉简资料库</option>
+        <option value="deep">DeepJiandu</option>
+      </select>
+      <label for="item" data-i="item">简号或图版出处（选填）</label>
+      <input id="item" maxlength="240" autocomplete="off">
+      <label for="credit" data-i="textCredit">释文出处（选填）</label>
+      <input id="credit" maxlength="400" autocomplete="off">
+      <div class="row field"><label for="reading" data-i="reading">释文</label>
+        <button class="link" id="import" data-i="loadXML">读入待核 XML</button>
+      </div>
+      <textarea id="reading" rows="3" maxlength="8192" spellcheck="false"></textarea>
+      <p class="hint" data-i="syntax">□ 占一位，〼 标断裂，换行或 | 分段。</p>
+      <div class="dual"><button id="apply" data-i="apply">手动分框</button>
+        <button class="primary" id="suggest" data-i="suggest">单列试切</button></div>
+      <p class="hint" data-i="baseline">试切按纵向墨迹分布给出初框。请核对字序、断口和笔画。</p>
+      <div class="cite">
+        <div class="row"><strong data-i="terms">非商业科研专用</strong><button class="link" id="copy" data-i="copy">复制引用</button></div>
+        <p data-i="required">使用时须注明软件来源。</p>
+        <span id="citation"></span>
+      </div>
+    </aside>
+    <section class="viewer" aria-label="图像 / Image">
+      <div class="tools row">
+        <div class="zoom"><button id="toggle" data-i="hide">隐藏框线</button><button id="region" data-i="region">圈正文</button><button id="full" data-i="full">全图</button></div>
+        <div class="zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit" data-i="fit">整面</button><button id="in" aria-label="Zoom in">+</button></div>
+      </div>
+      <div id="board" tabindex="0">
+        <div id="empty"><small>JIANDUCUT　/　01</small><h2 data-i="start">从一面简牍开始</h2><p data-i="local">将单面图像拖到这里。文件始终留在本机。</p><button id="choose" class="primary" data-i="open">打开图像</button><p class="mono">PNG · JPEG · BMP · WebP</p></div>
+        <div id="sheet" hidden><canvas id="photo"></canvas><div id="marks"></div></div>
+      </div>
+      <div class="caption" id="tips"></div>
+    </section>
+    <aside class="paper review">
+      <div class="row"><h2 data-i="review">逐字核查</h2>
+        <div class="zoom"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+      </div>
+      <div id="detail">
+        <div class="meta"><span id="position"></span><strong id="glyph"></strong><span class="tag" id="state"></span></div>
+        <div class="crop"><canvas id="crop"></canvas><span id="nocrop"></span></div>
+      </div>
+      <div class="mono" id="coordinates"></div>
+      <p id="warnings"></p>
+      <div class="dual commands"><button id="undo" data-i="undo">撤销</button><button id="clear" data-i="clear">留空</button><button id="draw" data-i="redraw">重画</button></div>
+      <div class="row summary"><strong data-i="order">释文字序</strong><span class="mono" id="counts"></span></div>
+      <div id="slots"></div>
+      <p class="hint" data-i="keys">← → 换字 · Delete 留空 · Ctrl / ⌘ Z 撤销。退出前请先导出。</p>
+    </aside>
+  </main>
+  <footer><span data-i="pending">所有字框均待人工核对，禁止自动进入训练集。</span><span>李晟 (risei97) · JianduCut</span></footer>
+  <output id="notice" role="status" aria-live="polite" hidden></output>
+  <noscript>请启用 JavaScript。Please enable JavaScript.</noscript>
+</body>
+</html>

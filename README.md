@@ -1,12 +1,31 @@
 # JianduCut · 简牍切字
 
-[English](README.en.md) · [日本語](README.ja.md) · [下载程序](https://github.com/risei97/JianduCut/archive/refs/heads/main.zip) · [引用](CITATION.cff) · [许可](LICENSE)
+[English](README.en.md) · [日本語](README.ja.md) · [版本记录](CHANGELOG.md) · [引用](CITATION.cff) · [许可](LICENSE)
 
-给出一面简牍图像和一段释文，逐字对照原图、调整字框，导出可回查的字位表、待核 XML 和单字 PNG。支持中文、日本語、English。图像和文字只在本机浏览器中处理。
+给出单面简牍图像和已有释文，用六网络批量切字，或直接在网页中试切、调整字框和导出单字。图像和文字均在本机处理。
 
-**作者 李晟（risei97）　·　v0.1.0-alpha　·　仅限非商业科研，使用必须注明来源**
+**作者 李晟（risei97）　·　v0.2.0-alpha　·　仅限非商业科研，使用必须注明来源**
 
-## 第一次使用
+| 下载 | 适用场景 | 使用入口 |
+| --- | --- | --- |
+| **[完整包 · 六网络科研版 + 网页版](https://github.com/risei97/JianduCut/releases/download/v0.2.0-alpha/JianduCut-v0.2.0-alpha.zip)** | 单面和批量自动切字，再逐字校核 | [B3.14 安装与使用](RESEARCH.md) |
+| [轻量包 · 网页版](https://github.com/risei97/JianduCut/archive/refs/tags/v0.2.0-alpha.zip) | 免安装单列试切、画框和校核 | 解压后双击 `index.html` |
+
+## v0.2 新增六网络切字
+
+完整包附带 B3.14 推理源码、三套定位网络、三套字形网络和配套参数。使用 CPU，可离线运行。GitHub 自动生成的 Source code 和仓库克隆保留轻量版及科研入口，模型请从上方**完整包**获取。
+
+在完整包根目录的 Python 虚拟环境中运行下列命令。图文路径为占位示例，输出目录须尚不存在。
+
+```sh
+python -m pip install -r requirements.txt
+python -B research.py --check
+python -B research.py --review --image materials/01.jpg --txt materials/01.txt --out result-01
+```
+
+打开 `result-01/待核/核对.html` 检查整面。要改框，在网页中打开原图，再读入对应的 `待核.xml`。图版及释文出处栏可选填。详见[批量操作、模型来源及限制](RESEARCH.md)。
+
+## 网页版使用方法
 
 1. 下载并完整解压程序，双击 **`index.html`**。建议使用近期版本的桌面 Chrome。无需安装 Python、下载模型或启动服务器。
 2. 点「打开图像」，选择一面方向正确的简牍。图版来源、简号和释文出处均可留空，留空也可以导出。
@@ -41,11 +60,11 @@
 
 可导入 JianduCut 导出的 XML，亦可读取含匹配图像摘要、全部字位、原文序号和文本摘要的 B3.14 待核 XML。导入后会按本版格式重新导出，不保留原文件全部专有字段。请另存旧 XML。带私用码的旧释文以及普通 VOC 标注暂不支持直接导入。
 
-## 方法与边界
+## 网页版方法与边界
 
-本版提供无需权重的单列试切和人工校核。程序用局部灰度差筛选暗点，再在给定字数的约束下，用动态规划寻找墨迹较少的水平切线。空白、待释位可留空。它依赖所给释文，对并行小字、残损、长空白、反色图和字距突变容易错位。请逐字核查。
+网页提供无需权重的单列试切和人工校核。程序用局部灰度差筛选暗点，再在给定字数的约束下，用动态规划寻找墨迹较少的水平切线。空白、待释位可留空。它依赖所给释文，对并行小字、残损、长空白、反色图和字距突变容易错位。请逐字核查。
 
-本版不含研究工程中的六网络模型、训练材料或独立评测集。研究模型的评测结果不能作为本版性能指标。所有导出结果均标为待核，`auto_training` 和 `handwriting_eligible` 固定为 0。
+浏览器中的「单列试切」沿用原算法，不加载 B3.14 权重。六网络评测结果不能作为网页试切的性能指标。所有导出结果均标为待核，`auto_training` 和 `handwriting_eligible` 固定为 0。
 
 - 支持 PNG、JPEG、BMP、WebP。单面不超过 64 MiB、1,200 万像素，长边至多 16,384 像素。单次导出裁片合计至多 3,200 万像素。
 - 每面至多 384 字位、24 段、4,096 个原文码点。请先处理标点、私用字及未核符号。
@@ -53,7 +72,7 @@
 
 ## 图版来源与本地核验
 
-仓库只提供程序、说明和无图测试。以下两项是本地兼容性核验所用的资料。原图、裁片、逐字释文和原标注均未随仓库发布。请从原发布机构按其许可取得材料。
+以下为网页兼容性检查使用的资料。[科研版指南](RESEARCH.md)另列模型开发和核查所用的材料。原图、裁片、逐字释文和原标注均未随仓库发布。请从原发布机构按其许可取得材料。
 
 - **中央研究院歷史語言研究所、數位文化中心**。[簡牘字典—史語所藏居延漢簡資料庫](https://wcd-ihp.ascdc.sinica.edu.tw/woodslip/)，简号 221.30。用于核查带比例尺的图版、字序及 B3.14 导入。参见[著作权声明](https://wcd-ihp.ascdc.sinica.edu.tw/woodslip/terms.html)与单件标示。
 - **Yiran Liu 等**。[DeepJiandu 数据集](https://doi.org/10.57760/sciencedb.08560)，Science Data Bank，2025，`train/1001.bmp`。用于核查 BMP 读取。参见[数据论文](https://doi.org/10.1038/s41597-025-04716-3)，*Scientific Data* 12，398（2025）。
@@ -64,4 +83,4 @@
 
 [JianduCut 非商业科研使用许可](LICENSE)允许非商业研究使用、修改和分享，禁止商用。使用时须在研究记录中注明作者、项目、实际版本或提交号及仓库链接。论文、报告、演示或数据集使用本工具时，请在相应成果中一并注明。修改版还须说明改动。可直接使用下列引文。
 
-> 李晟（risei97）. JianduCut · 简牍释文辅助切字与校核工具. v0.1.0-alpha. [https://github.com/risei97/JianduCut](https://github.com/risei97/JianduCut)
+> 李晟（risei97）. JianduCut · 简牍释文辅助切字与校核工具. v0.2.0-alpha. [https://github.com/risei97/JianduCut](https://github.com/risei97/JianduCut)

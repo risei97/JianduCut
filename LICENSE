@@ -8,7 +8,7 @@ https://github.com/risei97/JianduCut
 
 在遵守下列条件的前提下，作者允许任何个人或机构为非商业科学研究
 （包括人文学术研究、方法验证、研究复现和学术交流）免费使用、复制、
-修改和分发本软件和随附文档。许可为非独占许可。
+修改和分发本软件、作者有权许可的随附模型权重与参数及文档。许可为非独占许可。
 
 二、必须注明来源
 
@@ -43,7 +43,8 @@ https://github.com/risei97/JianduCut 。
 English summary
 
 Permission is granted free of charge to use, copy, modify and share this
-software and its documentation for non-commercial
+software, the included model weights and parameters the author has the right
+to license, and the documentation for non-commercial
 research only, including humanities research, replication and scholarly
 communication. For every use, record the attribution below in the research
 record or accompanying documentation. When publishing, presenting,

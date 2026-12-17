@@ -2,7 +2,7 @@
 'use strict';
 
 const JianduCut = (() => {
-  const version = '0.1.0-alpha';
+  const version = '0.2.0-alpha';
   const url = 'https://github.com/risei97/JianduCut';
   const citation = '李晟 (risei97). JianduCut v' + version + '. ' + url;
   const check = (ok, message) => { if (!ok) throw new Error(message); };
